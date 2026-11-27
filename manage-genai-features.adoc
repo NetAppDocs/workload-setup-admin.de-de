@@ -21,7 +21,7 @@ Zugriff auf KI-Funktionen in Workload Factory steuern. Sie können KI-Funktionen
 [[about-ai-features]]
 == Über KI-Funktionen
 
-Workload Factory umfasst mehrere KI-gestützte Funktionen, die Ihre Benutzererfahrung verbessern, wie z. B. Ask Me, KI-Agenten, benutzerdefinierte Dashboards, Rule Errichter und Analysetools für EMS, Datenbankprotokolle und Latenz.
+Workload Factory umfasst mehrere KI-gestützte Funktionen, die Ihre Erfahrung verbessern, darunter „Ask Me“, KI-Agenten, benutzerdefinierte Dashboards, benutzerdefinierte Regeln und Analysefunktionen für EMS, Datenbankprotokolle und Latenz.
 
 Als Administrator von Workload Factory kann auf der Seite „KI-Einstellungen“ gesteuert werden, wie diese Funktionen KI nutzen.
 
@@ -44,7 +44,7 @@ NetApp Managed Bedrock (Empfohlen):: Ein von NetApp verwalteter AWS Bedrock Serv
 Vom Kunden verwaltetes Bedrock:: Ihre eigene AWS Bedrock Konfiguration wird verwendet.
 +
 --
-* Für optimale Ergebnisse empfiehlt NetApp die Verwendung von Anthropic Claude Sonnet 4.5 oder 4.6 mit Ihrer Amazon Bedrock Konfiguration.
+* Für optimale Ergebnisse empfiehlt NetApp die Verwendung des neuesten Modells Anthropic Claude Sonnet mit Ihrer Amazon Bedrock Konfiguration.
 
 
 --

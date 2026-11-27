@@ -1,0 +1,21 @@
+= Bearbeiten eines benutzerdefinierten Dashboard-Titels und einer Beschreibung
+:allow-uri-read: 
+
+
+
+
+[[edit-a-custom-dashboard-title-and-description]]
+=== Bearbeiten eines benutzerdefinierten Dashboard-Titels und einer Beschreibung
+
+Sie können den Titel und die Beschreibung eines benutzerdefinierten Dashboards im Dashboard-Katalog oder in der Dashboardansicht bearbeiten, damit diese bei Änderungen am Dashboard aktuell bleiben. Beide Felder sind erforderlich, und zwei Dashboards können denselben Titel haben.
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/manage-custom-dashboards.html["Informationen zum Managen benutzerdefinierter Dashboards"]
+
+
+
+[[associate-multiple-fsx-for-ontap-file-systems-with-a-link]]
+=== Mehrere FSx for ONTAP Dateisysteme mit einem Link verknüpfen
+
+Mehrere FSx for ONTAP Dateisysteme können jetzt in einem Workflow mit einer neuen oder bestehenden Verknüpfung verknüpft werden, anstatt die Verknüpfung für jedes Dateisystem zu wiederholen. Die Authentifizierung der Verknüpfung ist möglich, indem für jedes Dateisystem ONTAP Anmeldeinformationen eingegeben oder dieselben Anmeldeinformationen auf mehrere Dateisysteme angewendet werden.
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/create-link.html["Informationen zum Verknüpfen eines Links mit FSx for ONTAP Dateisystemen"]

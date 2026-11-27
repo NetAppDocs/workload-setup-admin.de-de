@@ -2,16 +2,62 @@
 sidebar: sidebar 
 permalink: whats-new.html 
 keywords: 'what"s new, features, new, release notes, enhancements, fixes' 
-summary: Erfahren Sie mehr über die Neuerungen bei den Workload Factory-Verwaltungsfunktionen wie Cloud-Anbieter-Anmeldeinformationen, Codebox-Verbesserungen und mehr. 
+summary: Neue Funktionen und Verbesserungen für die Administration von NetApp Workload Factory, einschließlich Anmeldeinformationen des Cloud-Anbieters und Codebox Updates. 
 ---
-= Was ist neu bei den Verwaltungsfunktionen von NetApp Workload Factory?
+= Was ist neu in der Administration von NetApp Workload Factory
 :allow-uri-read: 
 :icons: font
 :imagesdir: ./media/
 
 
 [role="lead"]
-Erfahren Sie mehr über die Neuerungen bei den Workload Factory-Verwaltungsfunktionen wie Cloud-Anbieter-Anmeldeinformationen, Codebox-Verbesserungen und mehr.
+Informationen zu neuen und erweiterten Verwaltungsfunktionen in NetApp Workload Factory, wie Anmeldeinformationen für Cloud-Anbieter und Codebox, erleichtern es Ihnen, neue Möglichkeiten bei der Einrichtung und beim Managen von Workload Factory zu nutzen.
+
+
+
+[[26-november-2026]]
+== 26. November 2026
+
+
+
+[[edit-a-custom-dashboard-title-and-description]]
+=== Bearbeiten eines benutzerdefinierten Dashboard-Titels und einer Beschreibung
+
+Sie können den Titel und die Beschreibung eines benutzerdefinierten Dashboards im Dashboard-Katalog oder in der Dashboardansicht bearbeiten, damit diese bei Änderungen am Dashboard aktuell bleiben. Beide Felder sind erforderlich, und zwei Dashboards können denselben Titel haben.
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/manage-custom-dashboards.html["Informationen zum Managen benutzerdefinierter Dashboards"]
+
+
+
+[[associate-multiple-fsx-for-ontap-file-systems-with-a-link]]
+=== Mehrere FSx for ONTAP Dateisysteme mit einem Link verknüpfen
+
+Mehrere FSx for ONTAP Dateisysteme können jetzt in einem Workflow mit einer neuen oder bestehenden Verknüpfung verknüpft werden, anstatt die Verknüpfung für jedes Dateisystem zu wiederholen. Die Authentifizierung der Verknüpfung ist möglich, indem für jedes Dateisystem ONTAP Anmeldeinformationen eingegeben oder dieselben Anmeldeinformationen auf mehrere Dateisysteme angewendet werden.
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/create-link.html["Informationen zum Verknüpfen eines Links mit FSx for ONTAP Dateisystemen"]
+
+
+
+[[26-november-2026]]
+== 26. November 2026
+
+
+
+[[edit-a-custom-dashboard-title-and-description]]
+=== Bearbeiten eines benutzerdefinierten Dashboard-Titels und einer Beschreibung
+
+Sie können den Titel und die Beschreibung eines benutzerdefinierten Dashboards im Dashboard-Katalog oder in der Dashboardansicht bearbeiten, damit diese bei Änderungen am Dashboard aktuell bleiben. Beide Felder sind erforderlich, und zwei Dashboards können denselben Titel haben.
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/manage-custom-dashboards.html["Informationen zum Managen benutzerdefinierter Dashboards"]
+
+
+
+[[associate-multiple-fsx-for-ontap-file-systems-with-a-link]]
+=== Mehrere FSx for ONTAP Dateisysteme mit einem Link verknüpfen
+
+Mehrere FSx for ONTAP Dateisysteme können jetzt in einem Workflow mit einer neuen oder bestehenden Verknüpfung verknüpft werden, anstatt die Verknüpfung für jedes Dateisystem zu wiederholen. Die Authentifizierung der Verknüpfung ist möglich, indem für jedes Dateisystem ONTAP Anmeldeinformationen eingegeben oder dieselben Anmeldeinformationen auf mehrere Dateisysteme angewendet werden.
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/create-link.html["Informationen zum Verknüpfen eines Links mit FSx for ONTAP Dateisystemen"]
 
 
 

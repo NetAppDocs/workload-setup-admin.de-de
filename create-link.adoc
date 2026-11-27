@@ -2,9 +2,9 @@
 sidebar: sidebar 
 permalink: create-link.html 
 keywords: connect, connection, link, lambda link, associate link, create link, authenticate link 
-summary: Sie können Verknüpfungen erstellen und verwalten, um eine Vertrauensbeziehung und Konnektivität zwischen einem NetApp Workload Factory Konto und einem oder mehreren FSx for ONTAP Dateisystemen bereitzustellen. 
+summary: Erstellung eines Lambda link, Zuordnung zu Dateisystemen für FSx for ONTAP und Authentifizierung des Links zum Verbinden eines Workload Factory-Kontos für die erweiterte ONTAP-Verwaltung. 
 ---
-= Verbindung zu einem FSx for ONTAP-Dateisystem mit einem Lambda-Link herstellen
+= Verbindung von Workload Factory mit FSx for ONTAP über einen Lambda-Link
 :allow-uri-read: 
 :icons: font
 :imagesdir: ./media/
@@ -20,7 +20,7 @@ Links nutzen AWS Lambda, um Code als Reaktion auf Ereignisse auszuführen und di
 
 Beim Definieren eines FSx for ONTAP Dateisystems können Sie in Ihrem Konto eine Verknüpfung erstellen. Diese Verknüpfung verwenden Sie für dieses Dateisystem und können sie auch für andere FSx for ONTAP Dateisysteme nutzen. Sie können eine Verknüpfung auch später einem Dateisystem zuordnen.
 
-Links erfordern Authentifizierung. Links können mit Anmeldeinformationen authentifiziert werden, die entweder im Workload Factory credentials service oder mit Ihren Anmeldeinformationen im AWS Secrets Manager gespeichert sind. Pro Link wird nur ein Authentifizierungsverfahren unterstützt. Wenn beispielsweise die Link-Authentifizierung mit AWS Secrets Manager ausgewählt wird, kann das Authentifizierungsverfahren später nicht mehr geändert werden.
+Links erfordern eine Authentifizierung. Die Authentifizierung von Links ist mit Anmeldeinformationen möglich, die im Anmeldedatenservice von Workload Factory oder in AWS Secrets Manager gespeichert sind. Pro Link wird nur ein Authentifizierungsverfahren unterstützt. Wenn beispielsweise die Linkauthentifizierung mit AWS Secrets Manager ausgewählt wird, kann das Authentifizierungsverfahren später nicht mehr geändert werden.
 
 
 NOTE: AWS Secrets Manager wird bei Verwendung eines Console Agenten nicht unterstützt.
@@ -32,15 +32,15 @@ NOTE: AWS Secrets Manager wird bei Verwendung eines Console Agenten nicht unters
 
 Das Verknüpfen eines neuen Links umfasst die Linkerstellung und die Zuordnung.
 
-In diesem Workflow haben Sie zwei Möglichkeiten, Links zu erstellen – automatisch oder manuell. Wenn Sie ein AWS GovCloud Konto haben, müssen Sie einen neuen Link manuell erstellen.
+In diesem Workflow können Sie einen Link automatisch oder manuell erstellen. Wenn Sie ein AWS GovCloud-Konto besitzen, müssen Sie einen neuen Link manuell erstellen.
 
-* Automatisch: Erstellt einen Link mit automatischer Registrierung über Workload Factory. Ein automatisch erstellter Link benötigt Tokens für die Workload Factory Automatisierung und der CloudFormation-Code ist kurzlebig. Er kann maximal sechs Stunden lang verwendet werden.
-* Manuell: Erstellt einen Link mit manueller Registrierung mithilfe von entweder CloudFormation oder Terraform aus der Codebox. Der Code bleibt erhalten und gibt Ihnen mehr Zeit, den Vorgang abzuschließen. Dies ist nützlich, wenn mit verschiedenen Teams wie Security und DevOps zusammengearbeitet wird, die möglicherweise zunächst die Berechtigungen erteilen müssen, die für die Fertigstellung der Linkerstellung erforderlich sind.
+* Automatisch: Erstellt einen Link mit automatischer Registrierung über Workload Factory. Ein automatisch erstellter Link erfordert Token für die Workload Factory Automatisierung. Der CloudFormation Code ist kurzlebig und bis zu sechs Stunden gültig.
+* Manuell: Erstellt einen Link mit manueller Registrierung entweder über CloudFormation oder Terraform aus der Codebox. Der Code bleibt erhalten, sodass Sie mehr Zeit für die Durchführung des Vorgangs haben. Diese Option ist bei der Zusammenarbeit mit Teams wie Security und DevOps hilfreich, die möglicherweise zunächst die erforderlichen Berechtigungen für die Linkerstellung erteilen müssen.
 
 
 .Bevor Sie beginnen
-* Es sollte berücksichtigt werden, welche Option zur Linkerstellung verwendet wird.
-* Sie benötigen mindestens ein FSx for ONTAP Dateisystem in Workload Factory. Um FSx for ONTAP Dateisysteme zu ermitteln, ist ein AWS-Konto mit Berechtigungen für FSx for ONTAP Instanzen sowie link:https://docs.netapp.com/us-en/workload-setup-admin/add-credentials.html#overview["Anmeldeinformationen in Workload Factory hinzufügen"^] mit den Berechtigungen _view, planning, and analysis_ für das Storage management erforderlich.
+* Welche Option zur Linkerstellung verwendet werden soll, ist festzulegen.
+* Sie benötigen mindestens ein FSx for ONTAP Dateisystem in Workload Factory. Für die Identifizierung von FSx for ONTAP Dateisystemen benötigen Sie ein AWS-Konto mit Berechtigungen für FSx for ONTAP Instanzen sowie link:https://docs.netapp.com/us-en/workload-setup-admin/add-credentials.html#overview["Anmeldeinformationen in Workload Factory hinzufügen"^] mit den Berechtigungen „Anzeigen“, „Planung“ und „Analyse“ für die Speicherverwaltung.
 * Die folgenden Ports müssen in der Sicherheitsgruppe, die dem FSx for ONTAP Dateisystem zugeordnet ist, für die Verbindung offen sein.
 +
 ** Für die Workload Factory Konsole: Port 443 (HTTPS)
@@ -160,17 +160,17 @@ Die CloudFormation-Vorlage erteilt Lambda beim Start drei Berechtigungen. Worklo
 "lambda:GetFunction",
 "lambda:UpdateFunctionCode"
 ----
-. *Stapel erstellen* auswählen und dann *Weiter* auswählen.
+. Die Auswahl erfolgt zunächst über *Stapel erstellen* und anschließend über *Weiter*.
 +
 Sie können den Status der Linkerstellung auf der Ereignisseite verfolgen. Dies sollte nicht länger als fünf Minuten dauern.
 
-. Zurück in der Workload Factory Oberfläche ist zu sehen, dass die Verknüpfung mit dem FSx for ONTAP Dateisystem verbunden ist.
+. Anschließend zurück zur Workload Factory Oberfläche. Der Link ist mit dem FSx for ONTAP Dateisystem verknüpft.
 
 
 --
 .Manuell erstellen
 --
-Sie können mithilfe zweier Infrastructure-as-Code (IaC) Tools aus der Codebox eine Verknüpfung erstellen: CloudFormation oder Terraform. Mit dieser Option wird der ARN für die Verknüpfung aus AWS CloudFormation extrahiert und hier angegeben. Workload Factory registriert die Verknüpfung manuell für Sie.
+Mit zwei Infrastructure-as-Code (IaC)-Tools aus der Codebox, CloudFormation oder Terraform, kann eine Verknüpfung erstellt werden. Der ARN für die Verknüpfung wird aus AWS CloudFormation extrahiert und in die Workload Factory Managementplattform eingegeben. Workload Factory registriert die Verknüpfung manuell für Sie.
 
 .Schritte
 . Melden Sie sich mit einem der link:https://docs.netapp.com/us-en/workload-setup-admin/console-experiences.html["Konsolenerfahrungen"^] an.
@@ -209,7 +209,7 @@ Geben Sie den ARN der Lambda-Ausführungsrolle in das Textfeld ein.
 
 
 .. *Tags*: Optional können Sie diesem Link Tags hinzufügen, um Ihre Ressourcen besser zu kategorisieren. Beispielsweise könnte ein Tag hinzugefügt werden, der diesen Link als von Amazon FSx für ONTAP File Systems verwendet kennzeichnet.
-.. *Linkregistrierung*: Wählen Sie CloudFormation oder Terraform aus, um Anweisungen zur Registrierung des Links zu erhalten, und folgen Sie diesen Anweisungen.
+.. *Linkregistrierung*: Für die Registrierung des Links ist CloudFormation oder Terraform auszuwählen; anschließend sind die Anweisungen zu befolgen.
 +
 Die CloudFormation-Vorlage erteilt Lambda beim Start drei Berechtigungen. Workload Factory verwendet diese Berechtigungen bei der Nutzung von Links.
 
@@ -246,34 +246,36 @@ Nachdem ein Link erstellt wurde, wird er einem oder mehreren FSx for ONTAP Datei
 
 .Schritte
 . Melden Sie sich mit einem der link:https://docs.netapp.com/us-en/workload-setup-admin/console-experiences.html["Konsolenerfahrungen"^] an.
-. Wählen Sie das Menü image:workloads-menu-icon.png["Das Hamburger-Menü-Symbol wird verwendet, um zu Workloads wie Storage, eda, ai, databases, vmware und administration zu navigieren."] und dann *Speicher*.
-. Wählen Sie im Menü „Storage“ die Option *FSx for ONTAP*.
-. Wählen Sie in *FSx for ONTAP* das Aktionsmenü des Dateisystems aus, dem ein Link zugeordnet werden soll, und wählen Sie dann *Link zuordnen*.
-. Auf der Seite „Link verknüpfen“ *Vorhandenen Link verknüpfen* auswählen, den Link auswählen und *Weiter* auswählen.
-. Den Authentifizierungsmodus auswählen.
+. Wählen Sie das Menü image:workloads-menu-icon.png["Das Hamburger-Menü-Symbol wird verwendet, um zu Workloads wie Storage, eda, ai, databases, vmware und administration zu navigieren."] und dann *Administration*.
+. Im Menü „Administration“ *Links* auswählen.
+. Auf der Seite „Links“ erfolgt die Auswahl von *Create & associate link*.
+. Im Dialogfeld „Verknüpfung herstellen“ sind für Schritt 1 von 3 die folgenden Angaben erforderlich:
 +
-** Workload Factory: Das Passwort zweimal eingeben.
-** AWS Secrets Manager: den geheimen ARN eingeben.
+** *AWS-Konto*: Das AWS-Konto, dem die Verknüpfung zugeordnet werden soll.
+** *Region*: Auswahl der Region für den Link.
+** *VPC*: Auswahl der VPC, mit der die Verbindung verknüpft werden soll.
+** *FSx for ONTAP Dateisysteme*: Unter diesem Punkt können ein oder mehrere Dateisysteme ausgewählt werden, die mit dem Link verknüpft werden sollen.
+
+
+. Mit *Weiter* gelangen Sie zu Schritt 2 von 3.
+. Für Schritt 2 von 3 sind folgende Angaben erforderlich:
 +
-Es sollte sichergestellt sein, dass der Secret-ARN die folgenden Schlüssel-Wert-Paare enthält, wobei _filesystemID_ optional ist.
+** Auswahl von *Vorhandenen Link zuordnen*.
+** *Linkname*: Auswahl des Links.
 
+
+. Mit *Weiter* gelangen Sie zu Schritt 3 von 3.
+. Auswahl des Authentifizierungsmodus. Eingabe der Details zum Authentifizierungsmodus für jedes Dateisystem.
 +
-*** filesystemID = FSx_filesystem_id (optional)
-*** user = FSx_user
-*** Passwort = Benutzerpasswort
-+
-
-NOTE: Die Authentifizierung mit AWS Secrets Manager erfordert einen Benutzer, entweder den von Ihnen angegebenen _FSx_user_ oder einen anderen Benutzer, der im FSx for ONTAP Dateisystem erstellt wurde. Der Standardbenutzer ist `fsxadmin`, wenn Sie keinen Benutzer angeben.
+** *Workload Factory*: Die Eingabe des Passworts erfolgt zweimal.
+** *AWS Secrets Manager*: der Secret ARN.
 
 
-
-
-
-. Wählen Sie *Anwenden*.
+. Wählen Sie *Authenticate* aus.
 
 
 .Ergebnis
-Der Link ist mit dem FSx for ONTAP Dateisystem verknüpft. Erweiterte ONTAP Operationen sind möglich.
+Der Link ist mit dem/den FSx for ONTAP Dateisystem(en) verknüpft. Es können erweiterte ONTAP Operationen durchgeführt werden.
 
 .Ähnliche Informationen
 link:links-overview.html#when-a-link-is-required["Weitere Informationen zu Links"].
@@ -311,7 +313,7 @@ Das Geheimnis sollte die folgenden Schlüssel-Wert-Paare enthalten:
 Problem:: Das Geheimnis enthält keine gültigen ONTAP-Anmeldeinformationen für die Dateisystemauthentifizierung.
 +
 --
-*Lösung*: Geben Sie Anmeldeinformationen an, die FSx for ONTAP Dateisysteme im AWS Secrets Manager authentifizieren können.
+*Lösung*: In AWS Secrets Manager werden Anmeldeinformationen benötigt, mit denen sich FSx for ONTAP Dateisysteme authentifizieren lassen.
 
 --
 
